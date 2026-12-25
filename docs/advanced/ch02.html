@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -362,6 +362,38 @@ export default Ex0203Reducer;
 <li>ref 는 다시 그려도 남고, 바꿔도 다시 그리지 않는 기억 상자. 타이머 번호 등에 쓴다.</li>
 <li><code>useReducer(reducer, 처음값)</code> → <code>dispatch({ type, ... })</code>. 바꾸는 규칙을 리듀서 한 곳에 모은다.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ex0201 의 단추</td>
+<td>입력 칸에 커서가 들어간다</td>
+<td><code>ref={...}</code> 를 태그에 달았는지 본다. 부록 A-1</td>
+</tr>
+<tr>
+<td>Ex0202 의 스톱워치</td>
+<td>시작하면 숫자가 오르고, 멈추면 선다</td>
+<td><code>setInterval</code> 번호를 ref 에 담았는지 본다</td>
+</tr>
+<tr>
+<td>Ex0203 의 장바구니</td>
+<td>담기·빼기가 되고 합계가 맞는다</td>
+<td><code>모르는 action</code> 오류면 <code>type</code> 글자를 비교한다</td>
+</tr>
+<tr>
+<td>useRef 와 useState 의 차이</td>
+<td>ref 는 바꿔도 화면이 다시 그려지지 않는다</td>
+<td>2-2 의 그림을 다시 본다</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li>다음 값은 state, ref, 일반 변수 중 무엇에 두는 것이 알맞은가? (가) 화면에 보이는 검색어 (나) <code>setTimeout</code> 이 돌려준 번호 (다) 그릴 때마다 계산하는 합계</li>

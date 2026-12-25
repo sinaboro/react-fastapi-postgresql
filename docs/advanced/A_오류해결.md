@@ -2,6 +2,16 @@
 
 기초 교안 부록 A 의 내용(설치, JSX, CORS, Docker 등)도 그대로 해당된다. 여기서는 심화 과정에서 새로 만나는 것만 모았다.
 
+## A-0. 저장소 받기
+
+| 증상 | 원인 | 해결 |
+|---|---|---|
+| `git pull` 이 `Your local changes to the following files would be overwritten by merge` 로 멈춘다 | 저장소 안의 파일을 직접 고쳤다 | 고친 것이 필요 없으면 `git stash` 후 다시 `git pull`. 남기고 싶으면 그 파일을 저장소 바깥에 복사해 둔 뒤 `git stash` → `git pull` |
+| `git pull` 이 `not a git repository` | 저장소 폴더가 아닌 곳에서 쳤다 | `cd C:\study\react-fastapi-postgresql` 후 다시 |
+| `advanced` 폴더가 없다 | 오래전에 받은 저장소다 | `git pull` 로 최신을 받는다 |
+
+> 막혔을 때 무엇부터 볼지는 기초 교안 부록 **A-0** 의 순서를 따른다.
+
 ## A-1. Hook·Context
 
 | 증상 | 원인 | 해결 |

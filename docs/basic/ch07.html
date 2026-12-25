@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -400,6 +400,33 @@ export default Ex0703TodoApp;
 <li>폼 제출은 <code>&lt;form onSubmit&gt;</code> 에서 처리하고, 첫 줄에 <code>e.preventDefault()</code>.</li>
 <li>데이터(배열)는 부모가 갖고, 자식은 props 로 받은 함수를 불러 부모에게 알린다.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>입력 칸에 글자 치기</td>
+<td>치는 대로 화면에 보인다</td>
+<td><code>value</code> 와 <code>onChange</code> 가 <strong>둘 다</strong> 있는지 본다</td>
+</tr>
+<tr>
+<td>Ex0702Form 의 저장 단추</td>
+<td>페이지가 새로 고쳐지지 않는다</td>
+<td><code>e.preventDefault()</code> 를 빠뜨렸다</td>
+</tr>
+<tr>
+<td>할 일 앱</td>
+<td>추가, 완료 표시, 삭제가 모두 된다</td>
+<td>안 되는 것 하나를 골라 완성본의 그 함수와 비교한다</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li>Ex0701Input 에 "대문자로" 버튼을 추가해, 누르면 입력값이 대문자로 바뀌게 하시오. (<code>toUpperCase()</code>)</li>

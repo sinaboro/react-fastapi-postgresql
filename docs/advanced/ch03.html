@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -368,6 +368,33 @@ const filtered = useMemo(
 <li><code>useFetch</code>: 정리 함수의 <code>ignore</code> 로 늦게 온 지난 응답을 무시한다.</li>
 <li>최적화(<code>useCallback</code>, <code>useMemo</code>, <code>memo</code>)는 필요할 때만.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>메모를 저장하고 F5</td>
+<td>메모가 남아 있다</td>
+<td>F12 → Application → Local storage 에 <code>memos</code> 가 있는지 본다</td>
+</tr>
+<tr>
+<td>Ex0302UseFetch</td>
+<td>한쪽은 목록, 한쪽은 오류 문구가 나온다</td>
+<td>오류 쪽은 일부러 없는 파일을 부른 것이다</td>
+</tr>
+<tr>
+<td>훅의 이름</td>
+<td>모두 <code>use</code> 로 시작한다</td>
+<td><code>use</code> 로 시작해야 React 가 Hook 규칙을 검사해 준다</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li>커스텀 훅의 이름이 <code>use</code> 로 시작해야 하는 이유를 쓰시오.</li>

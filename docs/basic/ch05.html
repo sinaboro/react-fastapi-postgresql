@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -258,6 +258,33 @@ export default Ex0502List;
 <li>key 는 형제 사이에서 고유하고 바뀌지 않는 값(보통 id).</li>
 <li><code>filter</code> 로 걸러 낸 뒤 <code>map</code> 으로 그리면 검색·분류 결과가 된다.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ex0501Condition, Ex0502List</td>
+<td>교안 그림과 같은 화면이 나온다</td>
+<td>예제의 완성본(<code>basic/examples</code>)을 켜서 내 코드와 비교한다 (1-6)</td>
+</tr>
+<tr>
+<td>F12 → Console</td>
+<td><code>unique "key" prop</code> 경고가 없다</td>
+<td><code>map</code> 안의 <strong>맨 바깥 태그</strong>에 <code>key={...id}</code> 를 넣는다</td>
+</tr>
+<tr>
+<td><code>key</code> 를 일부러 지우기</td>
+<td>위 경고가 나온다. 되돌린다</td>
+<td>경고가 안 보이면 새로 고침한다</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li><code>const score = 75;</code> 가 60 이상이면 <code>합격</code>, 아니면 <code>불합격</code> 을 보여 주는 JSX 를 쓰시오.</li>

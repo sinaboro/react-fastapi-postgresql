@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -342,6 +342,38 @@ npm run dev      # my-react 가 이미 5173 을 쓰고 있으면 5174 로 켜진
 <li>코드는 <code>src</code> 폴더에 쓴다. 시작점은 <code>main.jsx</code>, 첫 화면은 <code>App.jsx</code> 다.</li>
 <li>개발 서버는 켜 둔 채로 고치고, 끌 때는 <strong>Ctrl+C</strong>.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run dev</code> 를 친 터미널</td>
+<td><code>Local:   http://localhost:5173/</code> 줄이 보인다</td>
+<td><code>my-react</code> 폴더 안인지 본다. 부록 A-1</td>
+</tr>
+<tr>
+<td><code>App.jsx</code> 의 글자를 고치고 저장</td>
+<td>새로 고침하지 않아도 화면이 바뀐다</td>
+<td>파일 탭의 ● 표시(저장 안 됨)를 본다. <code>Ctrl+S</code></td>
+</tr>
+<tr>
+<td>터미널에서 <strong>Ctrl+C</strong> 뒤 브라우저 새로 고침</td>
+<td>페이지가 열리지 않는다. 다시 <code>npm run dev</code> 하면 열린다</td>
+<td>다른 터미널에 서버가 하나 더 켜져 있다</td>
+</tr>
+<tr>
+<td><code>basic/examples</code> 앱</td>
+<td>왼쪽 메뉴에서 예제를 고를 수 있다</td>
+<td>그 폴더에서 <code>npm install</code> 을 했는지 본다</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li>개발 서버를 켜는 명령과 끄는 방법을 쓰시오.</li>

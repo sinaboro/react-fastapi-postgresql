@@ -272,6 +272,15 @@ export default Ex0803Clock;
 - `fetch` 는 404·500 에서도 오류를 던지지 않는다 → `res.ok` 를 검사한다. (Vite 개발 서버의 없는 파일은 index.html 로 오므로 content-type 도 확인)
 - 타이머 등은 return 하는 정리 함수로 끝낸다.
 
+## 여기까지 됐나요?
+
+| 확인할 것 | 이렇게 나오면 맞아요 | 다르면 |
+|---|---|---|
+| Ex0801Effect 의 콘솔 | 처음에 ①~③ 이 **두 번** 찍힌다 | 정상이다. 개발 중에만 그런다 (StrictMode) |
+| Ex0802Fetch | 상품 목록이 나온다 | `public/data/products.json` 이 내 프로젝트에도 있는지 본다 |
+| 틀린 주소로 불러오기 | 화면이 멈추지 않고 오류 문구가 나온다 | `catch` 와 `finally` 가 있는지 본다 |
+| useEffect 의 `[]` 를 빼면 | 그릴 때마다 실행된다. fetch 라면 요청이 끝없이 나간다 | 8-2 의 ③ 을 다시 본다 |
+
 ## 확인 문제
 
 1. 다음 세 useEffect 가 각각 언제 실행되는지 쓰시오.

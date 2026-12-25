@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -413,6 +413,33 @@ export default Ex0604LiftingState;
 <li>배열·객체 state 는 <code>...</code>, <code>map</code>, <code>filter</code> 로 <strong>새로</strong> 만든다.</li>
 <li>여러 컴포넌트가 같이 쓰는 state 는 공통 부모에 두고 props 로 내려준다.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ex0601Counter 의 +1 을 세 번</td>
+<td>화면이 3 이 되고, 콘솔에 함수 실행 로그가 누를 때마다 찍힌다</td>
+<td><code>onClick={함수}</code> 자리에 <code>함수()</code> 를 쓰지 않았는지 본다</td>
+</tr>
+<tr>
+<td>Ex0603 의 <strong>잘못된 추가(push)</strong></td>
+<td>콘솔의 길이는 늘지만 화면은 그대로다</td>
+<td>이것이 정상이다. 새 배열을 만들어야 화면이 바뀐다</td>
+</tr>
+<tr>
+<td>Ex0604 에서 색 고르기</td>
+<td>한 자식에서 고른 색이 다른 자식에 나타난다</td>
+<td>state 가 부모에 있는지 본다 (6-5)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li>버튼을 누를 때마다 <code>좋아요 👍</code> ↔ <code>좋아요 취소</code> 로 글자가 번갈아 바뀌는 컴포넌트를 만드시오.</li>

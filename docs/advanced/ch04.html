@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -445,6 +445,38 @@ export default NotFoundPage;
 <li>주소 값: <code>/users/:userId</code> → <code>useParams()</code>, <code>?q=</code> → <code>useSearchParams()</code>. 값은 항상 <strong>문자열</strong>.</li>
 <li>공통 틀은 부모 Route 의 element 에 두고, 자식 화면은 <code>&lt;Outlet /&gt;</code> 자리에 그린다.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>메뉴 링크 누르기</td>
+<td>주소가 바뀌는데 페이지는 깜빡이지 않는다</td>
+<td><code>&lt;a href&gt;</code> 를 썼다. <code>&lt;Link to&gt;</code> 로 바꾼다</td>
+</tr>
+<tr>
+<td>주소창에 <code>/users/2</code> 를 직접 치기</td>
+<td>2번 사람의 화면이 바로 열린다</td>
+<td><code>&lt;Route path="...:id"&gt;</code> 와 <code>useParams()</code> 의 이름을 비교한다</td>
+</tr>
+<tr>
+<td><code>/users?q=이</code></td>
+<td>이름에 "이" 가 든 사람만 보인다. F5 해도 그대로다</td>
+<td>검색어를 state 가 아니라 주소에 뒀는지 본다</td>
+</tr>
+<tr>
+<td><code>/nothing</code></td>
+<td>없는 주소 안내 화면이 나온다</td>
+<td><code>&lt;Route path="*"&gt;</code> 를 넣었는지 본다</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li><code>/posts/7/edit</code> 주소에서 7 을 꺼내려면 Route 의 path 와 꺼내는 코드를 어떻게 쓰는가?</li>

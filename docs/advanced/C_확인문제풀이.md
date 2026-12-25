@@ -115,3 +115,303 @@ function LangButtons() {
 3. React 코드와 화면은 사용자의 브라우저에 있어서 누구나 고칠 수 있다. 주소창에 `/posts/3/edit` 을 치거나, 개발자 도구·curl 로 PUT/DELETE 요청을 직접 보낼 수도 있다. 서버가 막지 않으면 남의 글이 고쳐진다. 화면 숨기기는 편의, 서버 검사가 보안이다.
 4. 로그인 화면을 방문 기록에서 바꿔치기해서, 로그인 후 **뒤로 가기**를 눌렀을 때 다시 로그인 화면으로 돌아가지 않게 하려고. (replace 가 없으면 뒤로 가기 → 로그인 화면 → 이미 로그인 상태라 다시 튕겨 나가는 어색한 일이 생긴다.)
 5. ① 새로 고침해도 "내 글" 탭이 유지된다. ② 주소(`/?mine=1`)를 북마크하거나 공유할 수 있다. (③ 뒤로 가기로 탭 전환을 되돌릴 수 있다.)
+
+## 도전 과제 풀이 (9-11)
+
+완성본(`advanced/board`)에 넣어 실행해 확인한 코드다. 파일마다 **더할 부분만** 적었다.
+
+### 1·2. 내 정보 화면과 닉네임 변경
+
+**① 서버 - 닉네임 바꾸기 API**
+
+`db.py` 의 users 부분에
+
+```python
+def update_nickname(user_id, nickname):
+    """닉네임만 바꾸고, 바뀐 회원 정보를 돌려준다."""
+    with connect() as conn:
+        return conn.execute(
+            "UPDATE users SET nickname = %s WHERE id = %s RETURNING id, username, nickname",
+            (nickname, user_id),
+        ).fetchone()
+```
+
+`main.py` 의 인증 API 아래에
+
+```python
+class NicknameIn(BaseModel):
+    nickname: str = Field(min_length=1, max_length=30)
+
+
+@app.put("/api/auth/me", response_model=UserOut)
+def update_me(body: NicknameIn, user: CurrentUser):  # 누구를 바꿀지는 토큰으로 정한다
+    nickname = body.nickname.strip()
+    if not nickname:
+        raise HTTPException(status_code=400, detail="닉네임을 입력하세요")
+    return db.update_nickname(user["id"], nickname)
+```
+
+**② React** - `api.js` 에
+
+```jsx
+// 닉네임 바꾸기 → 바뀐 { id, username, nickname }
+export const updateMe = (nickname) => request("/auth/me", { method: "PUT", body: { nickname } });
+```
+
+`AuthContext.jsx` 에 함수를 더하고, 맨 아래 `value={{ user, login, logout, signup, updateUser }}` 에도 넣는다.
+
+```jsx
+  // 서버가 돌려준 새 회원 정보로 바꾼다 → 머리글의 닉네임도 바로 바뀐다
+  const updateUser = (newUser) => setUser(newUser);
+```
+
+`pages/ProfilePage.jsx` (새 파일)
+
+```jsx
+// ProfilePage.jsx - 내 정보 ( /me ) + 닉네임 바꾸기
+import { useState } from "react";
+import { getPosts, updateMe } from "../api";
+import { useAuth } from "../context/AuthContext";
+import { useApi } from "../hooks/useApi";
+
+function ProfilePage() {
+  const { user, updateUser } = useAuth(); // ProtectedRoute 안이므로 user 는 항상 있다
+  const { data: posts } = useApi(() => getPosts(user.id), [user.id]); // 내 글만 불러온다
+  const [nickname, setNickname] = useState(user.nickname);
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      updateUser(await updateMe(nickname.trim())); // 서버에 저장하고, 받은 값으로 화면도 바꾼다
+      setMessage("바꿨습니다.");
+    } catch (err) {
+      setMessage(err.message);
+    }
+  };
+
+  return (
+    <div>
+      <h2>내 정보</h2>
+      <p>아이디: {user.username}</p>
+      <p>내가 쓴 글: {posts ? `${posts.length}개` : "세는 중..."}</p>
+      <form onSubmit={handleSubmit}>
+        <input value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={30} />
+        {/* 비었거나 지금과 같으면 누르지 못하게 한다 */}
+        <button disabled={!nickname.trim() || nickname.trim() === user.nickname}>닉네임 바꾸기</button>
+      </form>
+      {message && <p className="info">{message}</p>}
+    </div>
+  );
+}
+
+export default ProfilePage;
+```
+
+`App.jsx` 에서 `import ProfilePage from "./pages/ProfilePage";` 를 더하고, `/login` 줄 위에
+
+```jsx
+        <Route
+          path="/me"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+```
+
+`Layout.jsx` 의 `<strong>{user.nickname}</strong>` 을 `<Link to="/me">{user.nickname}</Link>` 로 바꾸면 이름을 눌러 들어갈 수 있다.
+
+> 글은 작성자 **번호**(`user_id`)만 가지고, 이름은 읽을 때 `users` 에서 JOIN 으로 가져온다. 그래서 닉네임을 바꾸면 **예전 글의 작성자도 함께 바뀐다.** 토큰에도 번호만 있으므로 새로 발급하지 않아도 된다.
+
+### 3. 댓글
+
+**① 서버**
+
+`db.py` 의 `init_db()` 안, posts 표 다음에
+
+```python
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS comments (
+                id          SERIAL PRIMARY KEY,
+                post_id     INTEGER     NOT NULL REFERENCES posts(id) ON DELETE CASCADE,  -- 글을 지우면 댓글도
+                user_id     INTEGER     NOT NULL REFERENCES users(id) ON DELETE CASCADE,  -- 쓴 사람
+                content     TEXT        NOT NULL,
+                created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+            )
+            """
+        )
+```
+
+`db.py` 맨 아래에
+
+```python
+# 댓글과 작성자 닉네임을 함께 꺼내는 SELECT (POST_SELECT 와 같은 방법)
+COMMENT_SELECT = """
+    SELECT c.id, c.post_id, c.user_id, u.nickname AS writer, c.content, c.created_at
+      FROM comments c
+      JOIN users u ON u.id = c.user_id
+"""
+
+
+def list_comments(post_id):
+    with connect() as conn:
+        return conn.execute(COMMENT_SELECT + " WHERE c.post_id = %s ORDER BY c.id", (post_id,)).fetchall()
+
+
+def get_comment(comment_id):
+    with connect() as conn:
+        return conn.execute(COMMENT_SELECT + " WHERE c.id = %s", (comment_id,)).fetchone()
+
+
+def create_comment(post_id, user_id, content):
+    with connect() as conn:
+        new_id = conn.execute(
+            "INSERT INTO comments (post_id, user_id, content) VALUES (%s, %s, %s) RETURNING id",
+            (post_id, user_id, content),
+        ).fetchone()["id"]
+    return get_comment(new_id)
+
+
+def delete_comment(comment_id):
+    with connect() as conn:
+        conn.execute("DELETE FROM comments WHERE id = %s", (comment_id,))
+```
+
+`main.py` 맨 아래에
+
+```python
+class CommentIn(BaseModel):
+    content: str = Field(min_length=1, max_length=500)
+
+
+class CommentOut(BaseModel):
+    id: int
+    post_id: int
+    user_id: int
+    writer: str
+    content: str
+    created_at: datetime
+
+
+@app.get("/api/posts/{post_id}/comments", response_model=list[CommentOut])
+def list_comments(post_id: int):  # 읽기는 누구나
+    find_post_or_404(post_id)
+    return db.list_comments(post_id)
+
+
+@app.post("/api/posts/{post_id}/comments", response_model=CommentOut, status_code=201)
+def create_comment(post_id: int, body: CommentIn, user: CurrentUser):  # 쓰기는 로그인한 사람만
+    find_post_or_404(post_id)
+    content = body.content.strip()
+    if not content:
+        raise HTTPException(status_code=400, detail="댓글을 입력하세요")
+    return db.create_comment(post_id, user["id"], content)
+
+
+@app.delete("/api/comments/{comment_id}", status_code=204)
+def delete_comment(comment_id: int, user: CurrentUser):
+    comment = db.get_comment(comment_id)
+    if comment is None:
+        raise HTTPException(status_code=404, detail="댓글을 찾을 수 없습니다")
+    if comment["user_id"] != user["id"]:  # 내 댓글인지 서버가 꼭 확인한다
+        raise HTTPException(status_code=403, detail="본인이 쓴 댓글만 삭제할 수 있습니다")
+    db.delete_comment(comment_id)
+    return Response(status_code=204)
+```
+
+서버가 다시 켜지면서 `comments` 표가 생긴다. /docs 에서 먼저 시험하고 화면으로 넘어간다.
+
+**② React** - `api.js` 에
+
+```jsx
+export const getComments = (postId) => request(`/posts/${postId}/comments`);
+export const createComment = (postId, content) =>
+  request(`/posts/${postId}/comments`, { method: "POST", body: { content } });
+export const deleteComment = (id) => request(`/comments/${id}`, { method: "DELETE" });
+```
+
+`components/Comments.jsx` (새 파일)
+
+```jsx
+// Comments.jsx - 글 읽기 화면 아래의 댓글 목록·쓰기·삭제
+import { useEffect, useState } from "react";
+import { createComment, deleteComment, getComments } from "../api";
+import { useAuth } from "../context/AuthContext";
+import { formatDate } from "../format";
+
+function Comments({ postId }) {
+  const { user } = useAuth();
+  const [comments, setComments] = useState([]);
+  const [content, setContent] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    getComments(postId)
+      .then(setComments)
+      .catch((err) => setError(err.message));
+  }, [postId]); // 다른 글로 옮겨 가면 그 글의 댓글을 다시 불러온다
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const saved = await createComment(postId, content.trim());
+      setComments((prev) => [...prev, saved]); // 다시 불러오지 않고 맨 아래에 더한다
+      setContent("");
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!confirm("댓글을 삭제할까요?")) return;
+    try {
+      await deleteComment(id);
+      setComments((prev) => prev.filter((c) => c.id !== id)); // 지운 것만 빼고 새 배열로
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  return (
+    <section>
+      <h3>댓글 {comments.length}개</h3>
+      {error && <p className="error">⚠️ {error}</p>}
+      <ul>
+        {comments.map((c) => (
+          <li key={c.id}>
+            <strong>{c.writer}</strong> {c.content} <small>{formatDate(c.created_at)}</small>{" "}
+            {/* 내 댓글에만 삭제 단추를 보여 준다. 진짜 검사는 서버(403)가 한다 */}
+            {user?.id === c.user_id && <button onClick={() => handleDelete(c.id)}>삭제</button>}
+          </li>
+        ))}
+      </ul>
+      {user ? (
+        <form onSubmit={handleSubmit}>
+          <input value={content} onChange={(e) => setContent(e.target.value)} placeholder="댓글을 쓰세요" />
+          <button disabled={!content.trim()}>등록</button>
+        </form>
+      ) : (
+        <p>댓글을 쓰려면 로그인하세요.</p>
+      )}
+    </section>
+  );
+}
+
+export default Comments;
+```
+
+`PostDetailPage.jsx` 에서 `import Comments from "../components/Comments";` 를 더하고, `</article>` 바로 위에 `<Comments postId={id} />` 를 넣는다.
+
+**③ 이렇게 나오면 맞다** (/docs 에서 시험)
+
+| 해 보기 | 결과 |
+|---|---|
+| 로그인하지 않고 댓글 쓰기 | 401 `로그인이 필요합니다` |
+| 없는 글(999)에 댓글 쓰기 | 404 `글을 찾을 수 없습니다` |
+| 빈칸만 보내기 | 400 `댓글을 입력하세요` |
+| 남의 댓글 지우기 | 403 `본인이 쓴 댓글만 삭제할 수 있습니다` |
+| 댓글이 달린 글 지우기 | 204. 댓글도 함께 지워진다 |

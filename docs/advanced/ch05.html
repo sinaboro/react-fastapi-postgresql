@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -341,6 +341,33 @@ export default Ex0502FakeAuth;
 <li>쓰는 쪽을 위해 <code>useXxx()</code> 커스텀 훅으로 감싸 두자.</li>
 <li>로그인 사용자 = Context 에 두기 가장 알맞은 값.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ex0501 의 <strong>어둡게</strong></td>
+<td>중간 컴포넌트에 props 를 내리지 않아도 색이 바뀐다</td>
+<td><code>&lt;ThemeProvider&gt;</code> 로 감쌌는지 본다</td>
+</tr>
+<tr>
+<td>Ex0502 에서 로그인</td>
+<td>머리글과 본문이 함께 바뀐다</td>
+<td>두 곳 모두 <code>useFakeAuth()</code> 를 쓰는지 본다</td>
+</tr>
+<tr>
+<td>Context 에 넣을 것</td>
+<td>여러 화면이 함께 쓰는 값만 (로그인한 사람, 테마)</td>
+<td>5-5 를 다시 본다</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li>Context 를 만들고 쓰는 세 단계를 코드 한 줄씩으로 쓰시오.</li>

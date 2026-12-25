@@ -359,6 +359,15 @@ export default NotFoundPage;
 - 주소 값: `/users/:userId` → `useParams()`, `?q=` → `useSearchParams()`. 값은 항상 **문자열**.
 - 공통 틀은 부모 Route 의 element 에 두고, 자식 화면은 `<Outlet />` 자리에 그린다.
 
+## 여기까지 됐나요?
+
+| 확인할 것 | 이렇게 나오면 맞아요 | 다르면 |
+|---|---|---|
+| 메뉴 링크 누르기 | 주소가 바뀌는데 페이지는 깜빡이지 않는다 | `<a href>` 를 썼다. `<Link to>` 로 바꾼다 |
+| 주소창에 `/users/2` 를 직접 치기 | 2번 사람의 화면이 바로 열린다 | `<Route path="...:id">` 와 `useParams()` 의 이름을 비교한다 |
+| `/users?q=이` | 이름에 "이" 가 든 사람만 보인다. F5 해도 그대로다 | 검색어를 state 가 아니라 주소에 뒀는지 본다 |
+| `/nothing` | 없는 주소 안내 화면이 나온다 | `<Route path="*">` 를 넣었는지 본다 |
+
 ## 확인 문제
 
 1. `/posts/7/edit` 주소에서 7 을 꺼내려면 Route 의 path 와 꺼내는 코드를 어떻게 쓰는가?

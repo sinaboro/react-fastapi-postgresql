@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -748,6 +748,43 @@ docker exec react-auth-db psql -U postgres -d authboard -c &quot;SELECT id, user
 <li>수정·삭제: 404(없음) → 403(남의 글) 순서로 검사.</li>
 <li>작성자는 입력받지 않고 토큰에서 정한다 → 남의 이름으로 쓸 수 없다.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker compose ps</code></td>
+<td><code>react-auth-db</code> 가 <code>(healthy)</code></td>
+<td><code>C:\study\authboard</code> 폴더인지 본다</td>
+</tr>
+<tr>
+<td>/docs 에서 가입 → 로그인</td>
+<td>201 → 200, 응답에 <code>access_token</code> 이 있다</td>
+<td>409 면 이미 만든 아이디다. 바로 로그인한다</td>
+</tr>
+<tr>
+<td>토큰 없이 글쓰기</td>
+<td><strong>401</strong> <code>로그인이 필요합니다</code></td>
+<td>201 이 나오면 Authorize 에 넣은 토큰이 남아 있다 → Logout</td>
+</tr>
+<tr>
+<td>지수의 토큰으로 민수의 글 삭제</td>
+<td><strong>403</strong></td>
+<td>204 가 나오면 토큰을 지수 것으로 바꾸지 않은 것이다</td>
+</tr>
+<tr>
+<td>users 표</td>
+<td>비밀번호 대신 긴 해시가 들어 있다</td>
+<td>위의 DB 에서 확인하기 명령을 다시 본다</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li><code>get_current_user</code> 가 401 을 던지는 경우를 세 가지 쓰시오.</li>

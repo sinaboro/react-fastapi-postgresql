@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -88,6 +88,18 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장 과정 안내와 실습 준비</option><option value="ch01.html">1장 React 시작하기</option><option value="ch02.html">2장 React 를 위한 JavaScript 문법</option><option value="ch03.html">3장 JSX - 자바스크립트 안의 HTML</option><option value="ch04.html">4장 컴포넌트와 props</option><option value="ch05.html">5장 조건부 렌더링과 목록 그리기</option><option value="ch06.html">6장 state 와 이벤트</option><option value="ch07.html">7장 폼 다루기와 할 일 앱</option><option value="ch08.html">8장 useEffect 와 데이터 불러오기</option><option value="ch09.html">9장 프로젝트 - FastAPI + PostgreSQL 게시판 CRUD</option><option value="appA.html" selected>부록 A 자주 만나는 오류와 해결</option><option value="appB.html">부록 B 용어 풀이</option><option value="appC.html">부록 C 확인 문제 풀이</option></select>
 <h1 id="부록-a-자주-만나는-오류와-해결">부록 A. 자주 만나는 오류와 해결</h1>
 <p>오류가 나면 먼저 <strong>어디서</strong> 났는지 본다. ① VS Code 터미널(npm, uvicorn, docker), ② 브라우저 화면의 빨간 오류 상자(Vite), ③ 브라우저 F12 → Console 탭, ④ F12 → Network 탭(요청 상태 코드). 오류 문장 안의 <strong>파일 이름과 줄 번호</strong>가 가장 큰 힌트다.</p>
+<h2 id="a-0-막혔을-때-이-순서로">A-0. 막혔을 때 이 순서로</h2>
+<p>혼자 할 때는 물어볼 사람이 없으니 순서를 정해 두는 것이 좋다.</p>
+<ol>
+<li><strong>멈춘 곳을 찾는다.</strong> 마지막으로 잘 되던 때가 언제였는지, 그 뒤에 무엇을 고쳤는지 본다. <code>Ctrl+Z</code> 로 되돌려 다시 되면 고친 그 부분이 원인이다.</li>
+<li><strong>오류 글의 첫 줄을 읽는다.</strong> 파일 이름과 줄 번호가 있으면 그 줄을 연다. 모르는 영어라도 이 부록에서 같은 낱말을 <code>Ctrl+F</code> 로 찾는다.</li>
+<li><strong>저장했는지, 켜져 있는지 본다.</strong> 파일 저장, React 서버, API 서버, DB 순서로 확인한다. 실제로 가장 흔한 원인이다.</li>
+<li><strong>완성본과 비교한다.</strong> VS Code 탐색기에서 내 파일을 오른쪽 클릭 → <strong>비교를 위해 선택</strong>(Select for Compare), 완성본 파일을 오른쪽 클릭 → <strong>선택한 항목과 비교</strong>(Compare with Selected). 다른 줄만 색으로 보인다.</li>
+<li><strong>30분이 지나면 완성본으로 바꾸고 넘어간다.</strong> 어디가 달랐는지 한 줄만 적어 두고, 다음 날 다시 본다.</li>
+</ol>
+<blockquote class="note">
+<p>검색하거나 AI 에게 물을 때는 <strong>하려던 일, 오류 글 전체, 관련 코드</strong> 세 가지를 함께 준다. 답으로 받은 코드는 뜻을 이해한 뒤에 넣는다.</p>
+</blockquote>
 <h2 id="a-1-설치실행">A-1. 설치·실행</h2>
 <div class="tbl"><table>
 <thead>

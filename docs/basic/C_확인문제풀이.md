@@ -197,3 +197,78 @@ function NoticeList() {
 3. 저장이 실패하고 "저장하지 못했습니다 (422)" 가 보인다. Network 탭의 상태 코드는 **422**. 브라우저가 본문을 `text/plain` 으로 보내서 FastAPI 가 JSON 객체로 읽지 못했기 때문이다.
 4. "API 서버에 연결할 수 없습니다. 서버가 켜져 있나요?" 가 보인다. `PostList.jsx` 의 `catch` 블록에서 `err.message === "Failed to fetch"` 일 때 넣는 문구다.
 5. `down` 은 컨테이너만 지우고 **볼륨(데이터)은 남긴다** → 다시 `up -d` 하면 글이 그대로 있다. `down -v` 는 볼륨까지 지워 **모든 글이 사라진다.**
+
+## 도전 과제 풀이 (9-15)
+
+한 가지 방법일 뿐이다. 내 방법으로 되면 그것도 정답이다. 세 풀이 모두 완성본(`basic/board`)에 넣어 실행해 확인했다.
+
+### 1. 오늘 쓴 글 N개
+
+`PostList.jsx` 의 `if (error) ...` 줄 **아래**, `return (` 위에 넣는다. (위쪽에 두어도 되지만, 목록이 온 뒤의 계산이라 여기가 읽기 쉽다)
+
+```jsx
+// 오늘 날짜와 같은 글만 세기. toDateString() 은 시각을 뺀 날짜 글자("Fri Dec 25 2026")를 준다
+const today = new Date().toDateString();
+const todayCount = posts.filter((p) => new Date(p.created_at).toDateString() === today).length;
+```
+
+화면의 `전체 {posts.length}개` 를 이렇게 바꾼다.
+
+```jsx
+<span>전체 {posts.length}개 · 오늘 {todayCount}개</span>
+```
+
+`todayCount` 를 state 로 만들지 않았다. `posts` 로 **계산할 수 있는 값**이기 때문이다.
+
+### 2. 검색
+
+```jsx
+const [keyword, setKeyword] = useState(""); // 검색어. 다른 useState 옆(맨 위)에 둔다
+```
+
+1번과 같은 자리에 걸러진 배열을 만든다.
+
+```jsx
+// 대문자·소문자를 가리지 않으려고 양쪽을 모두 소문자로 바꿔 비교한다
+const word = keyword.trim().toLowerCase();
+const shown = posts.filter((p) => p.title.toLowerCase().includes(word)); // 검색어가 비면 전부 통과한다
+```
+
+`<div className="toolbar">` 바로 위에 입력 칸을 넣고, 표의 `posts.map(...)` 을 `shown.map(...)` 으로 바꾼다.
+
+```jsx
+<input value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="제목 검색" />
+```
+
+> `useState` 를 `if (loading) return ...` 아래에 쓰면 `Rendered more hooks than during the previous render` 오류가 난다. Hook 은 늘 컴포넌트 맨 위에 둔다.
+
+### 3. 조회수
+
+**① `db.py` 의 `init_db()`** - `CREATE TABLE` 다음에 한 줄을 더한다. (`with` 블록 안)
+
+```python
+        # 이미 만들어진 표에 열을 더한다. IF NOT EXISTS: 서버를 다시 켜도 오류가 나지 않는다
+        conn.execute("ALTER TABLE posts ADD COLUMN IF NOT EXISTS views INTEGER NOT NULL DEFAULT 0")
+```
+
+**② `db.py`** - `COLUMNS` 끝에 `views` 를 더하고, 읽으면서 올리는 함수를 만든다.
+
+```python
+COLUMNS = "id, title, writer, content, created_at, updated_at, views"
+
+
+def read_post(post_id):
+    """조회수를 1 올리고, 올린 뒤의 글을 돌려준다. 없는 글이면 None."""
+    with connect() as conn:
+        return conn.execute(
+            f"UPDATE posts SET views = views + 1 WHERE id = %s RETURNING {COLUMNS}", (post_id,)
+        ).fetchone()
+```
+
+**③ `main.py`** - `PostOut` 에 `views: int` 를 더하고, `get_post` 함수에서 `db.get_post(post_id)` 를 `db.read_post(post_id)` 로 바꾼다.
+
+**④ `PostDetail.jsx`** - 작성일 옆에 ` · 조회 {post.views}` 를 넣는다.
+
+> `UPDATE ... RETURNING` 은 올린 뒤의 글까지 한 번에 돌려준다. `SELECT` 로 읽고 파이썬에서 1 을 더해 저장하면, 두 사람이 동시에 읽을 때 하나가 빠질 수 있다.
+
+> **한 번 읽었는데 2씩 올라간다면 정상이다.** 개발 중에는 StrictMode 가 `useEffect` 를 두 번 실행해서 요청도 두 번 간다(8-2). `npm run build` 로 만든 배포용에서는 1씩 오른다. **수정** 단추로 폼을 열 때도 글을 읽으므로 올라간다. 실제 서비스는 "같은 사람은 하루에 한 번만" 같은 규칙을 더한다.

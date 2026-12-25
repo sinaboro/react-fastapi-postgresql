@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -1117,11 +1117,53 @@ button.wide { width: 100%; padding: 10px; font-size: 15px; }
 </blockquote>
 <p><strong>F12 → Network</strong> 탭에서 글쓰기 요청을 눌러 <strong>Headers → Request Headers</strong> 를 보면 <code>Authorization: Bearer eyJ...</code> 가 붙어 있는 것을 확인할 수 있다.</p>
 <h2 id="9-11-도전-과제">9-11. 도전 과제</h2>
+<p>하루에 하나씩, 1 → 2 → 3 순서로 한다. 먼저 혼자 해 보고 막히면 부록 C 끝의 <strong>도전 과제 풀이</strong>를 본다.</p>
 <ol>
 <li><strong>내 정보 화면</strong> - <code>/me</code> 주소에 아이디·닉네임·내가 쓴 글 수를 보여 주는 화면을 만들고 ProtectedRoute 로 보호하기.</li>
 <li><strong>닉네임 변경</strong> - 백엔드에 <code>PUT /api/auth/me</code> (닉네임만 바꾸기)를 만들고, React 에서 바꾼 뒤 머리글에 바로 반영하기. (힌트: AuthContext 에 <code>setUser</code> 를 이용하는 <code>updateUser</code> 함수 추가)</li>
 <li><strong>댓글</strong> - <code>comments</code> 테이블(post_id, user_id, content)과 API 를 만들고, 글 읽기 화면 아래에 댓글 목록·작성(로그인 필요)·삭제(본인만)를 붙이기. 이 과정에서 배운 모든 것을 다시 쓰게 된다.</li>
 </ol>
+<h2 id="9-12-스스로-마무리-점검">9-12. 스스로 마무리 점검</h2>
+<p>교안을 덮고 해 보자. 막히는 줄이 있으면 오른쪽 장으로 돌아간다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>할 수 있나요?</th>
+<th>돌아갈 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>새 화면을 만들어 주소에 연결하고, 주소의 번호를 꺼내 쓴다</td>
+<td>4장</td>
+</tr>
+<tr>
+<td>같은 코드가 두 번 나오면 커스텀 훅으로 뺀다</td>
+<td>3장</td>
+</tr>
+<tr>
+<td>props 를 여러 단계 내리는 대신 Context 를 쓴다</td>
+<td>5장</td>
+</tr>
+<tr>
+<td>비밀번호를 그대로 저장하면 안 되는 까닭과 해시를 설명한다</td>
+<td>6장</td>
+</tr>
+<tr>
+<td>로그인부터 글쓰기까지 토큰이 어디로 가는지 그림으로 그린다</td>
+<td>6-7</td>
+</tr>
+<tr>
+<td>서버에 "본인만" 규칙이 걸린 API 를 하나 더 만든다</td>
+<td>8장</td>
+</tr>
+<tr>
+<td>토큰이 만료됐을 때 화면이 어떻게 되는지 말한다</td>
+<td>9-3, 9-4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>한 번 더 - 나만의 프로젝트.</strong> 게시판의 글을 <strong>책 기록</strong>이나 <strong>맛집 메모</strong>로 바꿔 본다. 칸을 하나 더하고(별점, 지역 등) DB → API → 화면 순서로 고친다. 완성하면 GitHub 에 올리고 README 에 실행 방법을 적는다. 비밀 열쇠는 올리지 않는다.</p>
 <h2 id="정리">정리</h2>
 <ul>
 <li>토큰은 api.js 의 <code>request</code> 한 곳에서 붙이고, 401 도 한 곳에서 처리한다.</li>

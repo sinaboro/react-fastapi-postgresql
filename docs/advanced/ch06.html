@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -291,6 +291,38 @@ python C:\study\react-fastapi-postgresql\advanced\concepts\auth_demo.py
 <li>JWT = 헤더.내용.서명. 내용은 읽을 수 있지만 고치면 서명 검사에서 거절된다. <code>exp</code> 가 지나도 거절.</li>
 <li>요청마다 <code>Authorization: Bearer 토큰</code> 헤더로 보낸다.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실습 결과의 1번</td>
+<td>같은 비밀번호인데 두 해시가 다르고, 검사는 통과한다</td>
+<td>정상이다. 소금(salt)이 매번 다르기 때문이다</td>
+</tr>
+<tr>
+<td>3번과 4번</td>
+<td><code>InvalidSignatureError</code>, <code>ExpiredSignatureError</code> 로 거절된다</td>
+<td>일부러 낸 오류다. 이 두 줄이 나와야 맞다</td>
+</tr>
+<tr>
+<td>401 과 403</td>
+<td>401 은 "누구세요?", 403 은 "당신은 알지만 안 됩니다"</td>
+<td>6-1 의 그림을 다시 본다</td>
+</tr>
+<tr>
+<td>토큰에 넣으면 안 되는 것</td>
+<td>비밀번호 같은 비밀. 내용은 누구나 읽는다</td>
+<td>6-4 를 다시 본다</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li>다음 상황의 상태 코드를 쓰시오. (가) 토큰 없이 글쓰기 (나) 지수가 민수의 글 삭제 (다) 60분이 지난 토큰으로 내 정보 요청 (라) 없는 글 번호 수정</li>

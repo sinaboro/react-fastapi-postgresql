@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -320,6 +320,33 @@ export default Ex0401Props;
 <li>문자열이 아닌 값은 <code>{ }</code> 로 넘긴다. 태그 사이의 내용은 <code>children</code>.</li>
 <li>props 는 읽기 전용. 값은 부모 → 자식 한 방향으로 흐른다.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ex0401Props</td>
+<td>교안 그림과 같은 화면이 나온다</td>
+<td><code>import</code> 경로(4-7). 예제의 완성본(<code>basic/examples</code>)을 켜서 내 코드와 비교한다 (1-6)</td>
+</tr>
+<tr>
+<td><code>&lt;Greeting /&gt;</code> 처럼 name 을 빼기</td>
+<td>기본값 <code>손님</code> 이 쓰인다</td>
+<td><code>{ name = "손님" }</code> 의 중괄호를 빠뜨리지 않았는지 본다</td>
+</tr>
+<tr>
+<td><code>age={20}</code> 과 <code>age="20"</code> 의 차이</td>
+<td>앞은 숫자, 뒤는 글자다</td>
+<td>글자에 <code>+ 1</code> 을 하면 <code>201</code> 이 된다 (확인 문제 2)</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li><code>&lt;Product name="노트북" price={1200000} soldOut={false} /&gt;</code> 를 받아 <code>노트북 - 1,200,000원</code> 을 보여 주고, <code>soldOut</code> 이 참이면 <code>(품절)</code> 을 덧붙이는 <code>Product</code> 컴포넌트를 만드시오.</li>

@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -88,6 +88,36 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 <select class="jump" onchange="location.href=this.value" aria-label="장 이동"><option value="ch00.html">0장 과정 안내</option><option value="ch01.html">1장 기초 복습 - 다시 그리기와 컴포넌트 설계</option><option value="ch02.html">2장 useRef 와 useReducer</option><option value="ch03.html">3장 커스텀 훅</option><option value="ch04.html">4장 React Router</option><option value="ch05.html">5장 Context API</option><option value="ch06.html">6장 인증의 이해 - 해시, JWT, 401 과 403</option><option value="ch07.html">7장 프로젝트 ① 게시판을 Router 로 바꾸기</option><option value="ch08.html">8장 프로젝트 ② FastAPI 회원가입·로그인 API</option><option value="ch09.html">9장 프로젝트 ③ React 로그인 연동</option><option value="appA.html" selected>부록 A 자주 만나는 오류와 해결</option><option value="appB.html">부록 B 용어 풀이</option><option value="appC.html">부록 C 확인 문제 풀이</option></select>
 <h1 id="부록-a-자주-만나는-오류와-해결">부록 A. 자주 만나는 오류와 해결</h1>
 <p>기초 교안 부록 A 의 내용(설치, JSX, CORS, Docker 등)도 그대로 해당된다. 여기서는 심화 과정에서 새로 만나는 것만 모았다.</p>
+<h2 id="a-0-저장소-받기">A-0. 저장소 받기</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인</th>
+<th>해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git pull</code> 이 <code>Your local changes to the following files would be overwritten by merge</code> 로 멈춘다</td>
+<td>저장소 안의 파일을 직접 고쳤다</td>
+<td>고친 것이 필요 없으면 <code>git stash</code> 후 다시 <code>git pull</code>. 남기고 싶으면 그 파일을 저장소 바깥에 복사해 둔 뒤 <code>git stash</code> → <code>git pull</code></td>
+</tr>
+<tr>
+<td><code>git pull</code> 이 <code>not a git repository</code></td>
+<td>저장소 폴더가 아닌 곳에서 쳤다</td>
+<td><code>cd C:\study\react-fastapi-postgresql</code> 후 다시</td>
+</tr>
+<tr>
+<td><code>advanced</code> 폴더가 없다</td>
+<td>오래전에 받은 저장소다</td>
+<td><code>git pull</code> 로 최신을 받는다</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p>막혔을 때 무엇부터 볼지는 기초 교안 부록 <strong>A-0</strong> 의 순서를 따른다.</p>
+</blockquote>
 <h2 id="a-1-hookcontext">A-1. Hook·Context</h2>
 <div class="tbl"><table>
 <thead>

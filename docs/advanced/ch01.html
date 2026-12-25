@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -273,6 +273,33 @@ export default Ex0101Rerender;
 <li>key 가 바뀌면 컴포넌트가 새로 만들어진다 → state 초기화.</li>
 <li>state 는 필요한 가장 가까운 곳에. 계산 가능한 값은 state 로 만들지 않는다. 공유가 넓으면 Context, 주소에 남길 것은 URL.</li>
 </ul>
+<h2 id="여기까지-됐나요">여기까지 됐나요?</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>확인할 것</th>
+<th>이렇게 나오면 맞아요</th>
+<th>다르면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ex0101 에서 <strong>부모 count +1</strong></td>
+<td>콘솔에 Parent, Child(A), Child(B) 가 모두 찍힌다</td>
+<td>왼쪽 메뉴에서 Ex0101Rerender 를 골랐는지 본다</td>
+</tr>
+<tr>
+<td>그때 A 의 좋아요 수</td>
+<td>그대로 남아 있다</td>
+<td>다시 그려지는 것과 state 가 사라지는 것은 다르다 (1-2)</td>
+</tr>
+<tr>
+<td>새 state 를 만들기 전</td>
+<td>"다른 state 로 계산할 수 있나?" 를 먼저 묻는다</td>
+<td>확인 문제 1 을 풀어 본다</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="확인-문제">확인 문제</h2>
 <ol>
 <li>다음 중 state 로 만들 필요가 <strong>없는</strong> 것을 모두 고르고 이유를 쓰시오. (가) 입력 칸의 글자 (나) 할 일 배열 (다) 남은 할 일 개수 (라) 로그인한 사용자 (마) 할 일 배열의 길이</li>

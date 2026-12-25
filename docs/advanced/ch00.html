@@ -38,7 +38,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:6px}
 th{background:var(--navy);color:#fff;text-align:left}th,td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
 blockquote.note{margin:16px 0;padding:10px 16px;background:var(--note);border-left:5px solid var(--noteline);border-radius:6px}
 blockquote.note p{margin:6px 0}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-family:Consolas,"D2Coding",monospace;font-size:.92em;overflow-wrap:break-word}
 .file{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px 0 -6px;padding:6px 12px;
 background:var(--navy);color:#dfe6ee;border-radius:8px 8px 0 0;font:13px Consolas,monospace}
 .file a{color:var(--acc);font-family:inherit;white-space:nowrap}.file span{overflow-wrap:anywhere}
@@ -185,6 +185,93 @@ footer{padding:40px 0 50px;color:var(--sub);font-size:14px;text-align:center}
 </tbody>
 </table></div>
 <p>장마다 <strong>개념 → 따라 치기 → 실행 결과 확인 → 확인 문제</strong> 순서이고, 확인 문제 풀이는 부록 C 에 있다.</p>
+<h3 id="혼자-공부할-때---나눠서-하는-계획">혼자 공부할 때 - 나눠서 하는 계획</h3>
+<p>위 표는 하루 8시간 수업 기준이다. 혼자 한다면 하루 1~2시간씩, 아래처럼 끊는 것이 좋다.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>며칠째</th>
+<th>할 일</th>
+<th>끝났다는 증거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0장, 실력 확인, 기초 게시판 다시 켜기</td>
+<td>기초 게시판에 글을 하나 썼다</td>
+</tr>
+<tr>
+<td>2~3</td>
+<td>1장 - 다시 그리기와 컴포넌트 설계</td>
+<td>콘솔에 찍힌 로그의 까닭을 설명할 수 있다</td>
+</tr>
+<tr>
+<td>4~6</td>
+<td>2장 - useRef, useReducer</td>
+<td>장바구니에 <code>increase</code> 를 더했다 (확인 문제 3)</td>
+</tr>
+<tr>
+<td>7~8</td>
+<td>3장 - 커스텀 훅</td>
+<td>F5 를 눌러도 메모가 남는다</td>
+</tr>
+<tr>
+<td>9~11</td>
+<td>4장 - React Router</td>
+<td><code>/users/2</code> 를 주소창에 바로 쳐도 열린다</td>
+</tr>
+<tr>
+<td>12~13</td>
+<td>5장 - Context API</td>
+<td>어둡게·밝게가 여러 컴포넌트에 함께 적용된다</td>
+</tr>
+<tr>
+<td>14~15</td>
+<td>6장 - 인증의 이해</td>
+<td>401 과 403 의 차이를 예를 들어 말할 수 있다</td>
+</tr>
+<tr>
+<td>16~18</td>
+<td>7장 - 게시판을 Router 로</td>
+<td>7-8 의 확인 항목이 모두 된다</td>
+</tr>
+<tr>
+<td>19~22</td>
+<td>8장 - FastAPI 로그인 API</td>
+<td>http://localhost:8000/docs 에서 401 과 403 을 모두 봤다</td>
+</tr>
+<tr>
+<td>23~26</td>
+<td>9장 - React 로그인 연동</td>
+<td>9-10 의 16가지를 모두 확인했다</td>
+</tr>
+<tr>
+<td>27~30</td>
+<td>도전 과제, 마무리 점검</td>
+<td>댓글을 달고 지울 수 있다</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note">
+<p>7·8·9장은 앞 장의 결과를 이어 쓴다. 중간에 며칠 쉬었거나 내 코드가 꼬였다면, 억지로 고치지 말고 저장소의 단계별 완성본(0-1 의 폴더 그림)에서 이어 간다.</p>
+</blockquote>
+<h2 id="시작-전-실력-확인">시작 전 실력 확인</h2>
+<p>기초 과정을 마쳤는지 확인하는 문제다. 답을 가리고 풀어 보자.</p>
+<ol>
+<li><code>items.push(x); setItems(items);</code> 를 하면 화면이 바뀌지 않는 까닭은?</li>
+<li>부모가 가진 state 를 자식이 바꾸게 하려면 무엇을 내려주나?</li>
+<li><code>useEffect(() =&gt; { ... }, []);</code> 의 <code>[]</code> 는 무슨 뜻인가?</li>
+<li>fetch 는 404 응답을 받으면 <code>catch</code> 로 가나?</li>
+<li>글을 새로 저장할 때와 고칠 때의 HTTP 방식은 각각 무엇인가?</li>
+</ol>
+<blockquote class="note">
+<p><strong>답</strong> - ① 같은 배열이라 React 가 바뀐 줄 모른다. <code>[...items, x]</code> 로 새 배열을 만든다 ② state 를 바꾸는 함수를 props 로 ③ 화면에 처음 나타날 때 한 번만 실행 ④ 가지 않는다. <code>res.ok</code> 를 직접 확인한다 ⑤ POST, PUT</p>
+<ul>
+<li>네 개 넘게 맞혔다 → 그대로 시작한다.</li>
+<li>1·2번이 어렵다 → 기초 6장, 3·4번이 어렵다 → 기초 8장, 5번이 어렵다 → 기초 9-1 을 다시 보고 온다.</li>
+</ul>
+</blockquote>
 <h2 id="0-1-준비">0-1. 준비</h2>
 <p>기초 과정과 같은 프로그램(Node.js, VS Code, Git, Python, Docker Desktop)을 쓴다. 저장소를 최신으로 받는다.</p>
 <p><strong>[PS]</strong> 처음 받는다면</p>

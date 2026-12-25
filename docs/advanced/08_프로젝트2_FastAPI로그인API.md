@@ -621,6 +621,16 @@ docker exec react-auth-db psql -U postgres -d authboard -c "SELECT id, username,
 - 수정·삭제: 404(없음) → 403(남의 글) 순서로 검사.
 - 작성자는 입력받지 않고 토큰에서 정한다 → 남의 이름으로 쓸 수 없다.
 
+## 여기까지 됐나요?
+
+| 확인할 것 | 이렇게 나오면 맞아요 | 다르면 |
+|---|---|---|
+| `docker compose ps` | `react-auth-db` 가 `(healthy)` | `C:\study\authboard` 폴더인지 본다 |
+| /docs 에서 가입 → 로그인 | 201 → 200, 응답에 `access_token` 이 있다 | 409 면 이미 만든 아이디다. 바로 로그인한다 |
+| 토큰 없이 글쓰기 | **401** `로그인이 필요합니다` | 201 이 나오면 Authorize 에 넣은 토큰이 남아 있다 → Logout |
+| 지수의 토큰으로 민수의 글 삭제 | **403** | 204 가 나오면 토큰을 지수 것으로 바꾸지 않은 것이다 |
+| users 표 | 비밀번호 대신 긴 해시가 들어 있다 | 위의 DB 에서 확인하기 명령을 다시 본다 |
+
 ## 확인 문제
 
 1. `get_current_user` 가 401 을 던지는 경우를 세 가지 쓰시오.
